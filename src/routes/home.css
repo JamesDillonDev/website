@@ -45,7 +45,7 @@
 	margin-inline: auto;
 }
 
-.hero-inner h1 {
+.hero-inner :is(h1, h2) {
 	font-size: clamp(2.5rem, 7vw, 4.75rem);
 	font-weight: 700;
 	letter-spacing: -0.035em;

@@ -27,11 +27,6 @@
 	}
 </script>
 
-<svelte:head>
-	<title>James Dillon | Work</title>
-	<meta name="description" content="James Dillon's professional work experience and projects." />
-</svelte:head>
-
 <section class="page work-page">
 	<div class="shell stack">
 		<header>

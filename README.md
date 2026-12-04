@@ -13,6 +13,33 @@
 
 Source for my personal portfolio site, built with SvelteKit and self-hosted via a custom Docker image that my server automatically pulls and updates on every push to `master`.
 
+## Search visibility and promotion
+
+Page titles, descriptions and canonical URLs are managed in `src/lib/seo.js` and rendered on the server by `src/lib/components/Seo.svelte`. Add each new public page to `pageMetadata` so it receives metadata and appears in `/sitemap.xml`. Error pages use `noindex`. The sitemap lists canonical HTTPS URLs without tracking parameters; it deliberately omits guessed modification dates.
+
+Project pages:
+
+- [OpenHighways](https://jamesdillon.uk/projects/openhighways): UK traffic camera map and vehicle counting.
+- [MeshCore](https://jamesdillon.uk/projects/meshcore): personal repeater, messaging node and hardware.
+- [Home Assistant](https://jamesdillon.uk/projects/home-assistant): Docker-based smart home and automation.
+- [Jellyfin](https://jamesdillon.uk/projects/jellyfin): self-hosted family media library.
+- [This Website](https://jamesdillon.uk/projects/portfolio): SvelteKit, Docker and the portfolio design.
+
+After deploying:
+
+1. Confirm `/sitemap.xml` returns XML and `/robots.txt` links to it. Check the homepage and project pages return HTTP 200.
+2. Configure the reverse proxy and certificate for `www.jamesdillon.uk`, then redirect HTTP and HTTPS requests on that hostname to `https://jamesdillon.uk`, preserving the path. A redirect on HTTPS still requires a valid certificate for `www`.
+3. Add or open the domain in [Google Search Console](https://search.google.com/search-console). Complete Google's ownership verification if needed, submit `https://jamesdillon.uk/sitemap.xml`, and use URL Inspection to request indexing of the homepage and project pages. Ownership verification requires the domain owner's account; do not add a guessed verification token.
+4. Submit the same sitemap in [Bing Webmaster Tools](https://www.bing.com/webmasters/).
+5. Link the portfolio from the GitHub profile and LinkedIn website/Featured fields. Link each project repository back to its portfolio write-up where appropriate.
+6. Share a useful project write-up with a relevant community that allows project posts. Explain what was built and invite specific feedback. Use the project page as the destination so people can discover the rest of the portfolio.
+
+Suggested LinkedIn post, ready to adapt after deployment:
+
+> I've been building software and hardware projects alongside sixth form and my part-time junior software engineering role. My portfolio now includes OpenHighways, a live UK traffic camera map, and my MeshCore repeater and messaging node. I'm interested in engineering and software apprenticeships, and I'd welcome feedback on my projects: https://jamesdillon.uk/
+
+Use Search Console's Performance report to record clicks, impressions, queries and average position before promotion. Review again after 28 days. Start with searches for James Dillon, James Dillon software engineer, James Dillon Hertfordshire, OpenHighways and MeshCore repeater projects; actual query data should guide future writing. Search rankings and indexing are not guaranteed by these changes. See [Google's SEO starter guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) and [sitemap submission guidance](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
 ## Creating a project
 
 If you're seeing this, you've probably already done this step. Congrats!

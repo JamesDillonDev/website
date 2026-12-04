@@ -15,6 +15,9 @@
 
 	/** @param {string} href */
 	function isActive(href) {
+		if (href === '/selfhosted') {
+			return page.url.pathname === href || page.url.pathname.startsWith('/projects/');
+		}
 		return href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href);
 	}
 
@@ -50,14 +53,17 @@
 		startPillX = pill.x;
 		moved = false;
 		dragging = true;
-		nav.setPointerCapture(e.pointerId);
 	}
 
 	/** @param {PointerEvent} e */
 	function dragMove(e) {
 		if (!dragging || !nav) return;
 		const dx = e.clientX - startX;
-		if (Math.abs(dx) > 4) moved = true;
+		if (Math.abs(dx) > 4 && !moved) {
+			moved = true;
+			// Keep ordinary clicks on the link; capture only once a drag starts.
+			nav.setPointerCapture(e.pointerId);
+		}
 		if (!moved) return;
 		const last = /** @type {HTMLElement} */ (nav.lastElementChild);
 		const max = last.offsetLeft + last.offsetWidth - pill.w;
@@ -69,7 +75,7 @@
 	async function dragEnd(e) {
 		if (!dragging || !nav) return;
 		dragging = false;
-		nav.releasePointerCapture?.(e.pointerId);
+		if (nav.hasPointerCapture(e.pointerId)) nav.releasePointerCapture(e.pointerId);
 		if (!moved) return;
 		const center = pill.x + pill.w / 2;
 		const els = /** @type {HTMLAnchorElement[]} */ ([...nav.querySelectorAll('.nav-link')]);
@@ -79,10 +85,11 @@
 				? el
 				: best
 		);
-		if (nearest.classList.contains('active')) return movePill();
+		const href = nearest.getAttribute('href') ?? '/';
+		if (href === page.url.pathname) return movePill();
 		pill.x = nearest.offsetLeft;
 		pill.w = nearest.offsetWidth;
-		await goto(nearest.getAttribute('href') ?? '/');
+		await goto(href);
 	}
 
 	/** @param {MouseEvent} e */

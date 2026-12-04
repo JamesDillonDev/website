@@ -4,14 +4,6 @@
 	import cvPdf from '$lib/assets/James_Dillon_CV.pdf';
 </script>
 
-<svelte:head>
-	<title>James Dillon | CV</title>
-	<meta
-		name="description"
-		content="James Dillon's CV — education, work experience at Janus Technology and MBDA, projects, technical skills and leadership experience."
-	/>
-</svelte:head>
-
 <section class="page cv-page">
 	<div class="shell stack">
 		<header>

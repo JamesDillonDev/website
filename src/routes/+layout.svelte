@@ -1,6 +1,7 @@
 <script>
 	import favicon from '$lib/assets/favicon.ico';
 	import Header from '$lib/components/Header.svelte';
+	import Seo from '$lib/components/Seo.svelte';
 	import { onNavigate } from '$app/navigation';
 	import '../app.css';
 
@@ -49,6 +50,7 @@
 
 <svelte:window onpointerdown={ripple} />
 
+<Seo />
 <Header />
 
 <main>

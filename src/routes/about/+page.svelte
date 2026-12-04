@@ -29,14 +29,6 @@
 	];
 </script>
 
-<svelte:head>
-	<title>James Dillon | About</title>
-	<meta
-		name="description"
-		content="Learn about James Dillon's education, experience, and qualifications."
-	/>
-</svelte:head>
-
 <section class="page about-page">
 	<div class="shell stack">
 		<header>

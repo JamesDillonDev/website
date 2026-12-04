@@ -22,21 +22,13 @@
 	];
 </script>
 
-<svelte:head>
-	<title>James Dillon | Coursework</title>
-	<meta
-		name="description"
-		content="James Dillon's GCSE and A-Level coursework, including PowerPoints and Word documents embedded as PDFs."
-	/>
-</svelte:head>
-
 <section class="page coursework-page">
 	<div class="shell stack">
 		<header>
 			<h1 class="page-title">Coursework</h1>
 			<p class="page-lede">
-				PowerPoints and Word documents from my coursework, converted to PDF so they can be viewed
-				directly here.
+				My grade 9 GCSE Design and Technology coursework and A* Extended Project Qualification:
+				designing and building an automatic pet feeder. Read the project reports below.
 			</p>
 		</header>
 

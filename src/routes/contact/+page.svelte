@@ -81,11 +81,6 @@
 	}
 </script>
 
-<svelte:head>
-	<title>James Dillon | Contact</title>
-	<meta name="description" content="Contact James Dillon directly via email form." />
-</svelte:head>
-
 <section class="page contact-page">
 	<div class="shell">
 		<header>
